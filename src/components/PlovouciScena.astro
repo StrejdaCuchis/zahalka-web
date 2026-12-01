@@ -257,6 +257,23 @@ const rozdelit = (zarizeni: 'desktop' | 'mobil') =>
     .blob-zelena { --perioda: 36s; --zpozdeni: -26s; --vznos: 14.625px; --naklon: 0deg; }
   }
 
+  /* Mobilní vstup animuje jen průhlednost živého obrázku. Polohu nadále
+     určuje stejný picture a jeho kotvy, bez přepnutí ze snímku po animaci.
+     Levitace má vlastní transformaci a pokračuje během prolnutí i po něm. */
+  @media (max-width: 500px) and (prefers-reduced-motion: no-preference) {
+    .mobil .blob img {
+      animation:
+        levitace var(--perioda, 34s) ease-in-out var(--zpozdeni, 0s) infinite alternate,
+        mobilni-prolnuti 0.85s cubic-bezier(0.45, 0, 0.55, 1) 0.06s both;
+    }
+  }
+
+  @keyframes mobilni-prolnuti {
+    from {
+      opacity: 0;
+    }
+  }
+
   @keyframes levitace {
     from {
       transform: translateY(calc(var(--vznos, 49.14px) * -1)) rotate(calc(var(--naklon, 1.755deg) * -1));

@@ -285,6 +285,27 @@ button:focus-visible {
   }
 }
 
+/* Na telefonu zůstává scéna po celou dobu živá ve svých souřadnicích.
+   Safari tak nepředává animované snímky pevných/ukotvených tvarů zpět
+   živým prvkům. Jemné prolnutí blobů zajišťuje PlovouciScena.astro. */
+@media (max-width: 500px) {
+  @view-transition {
+    navigation: none;
+  }
+}
+
+@media (max-width: 500px) and (prefers-reduced-motion: no-preference) {
+  .plocha-stranky > main {
+    animation: objevit-na-miste 0.45s cubic-bezier(0.45, 0, 0.55, 1) 0.1s both;
+  }
+}
+
+@keyframes objevit-na-miste {
+  from {
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   @view-transition {
     navigation: none;

@@ -147,6 +147,14 @@ Prohlížeč během View Transition zachycené prvky dočasně vyřazuje z klik�
 kratší přechod zkracuje i tuto dobu. Průběžná levitace, paralaxa a konečné
 rozmístění tvarů zůstávají stejné. Omezení pohybu přechod nadále vypíná.
 
+Do šířky 500 px jsou snímkové View Transitions vypnuté. Nová stránka místo
+nich prolnutím zobrazí přímo živé obrázky blobů během 0,85 s od 0,06 s;
+animuje se pouze průhlednost. Tvar tak po celou dobu používá stejné souřadnice
+a kotvy, bez předání animovaného snímku zpět živému prvku v mobilním Safari.
+Také nový obsah se pouze prolnutím objeví bez posunu, aby se nehýbaly vizuální
+kotvy scény. Prolnutí respektuje omezení pohybu. Desktopový přílet,
+průběžná levitace a paralaxa se nemění.
+
 ## Ověření
 
 Aktuální výsledek: [kontrola plovoucí scény](kontrola-sceny-2026-10-26.md).
