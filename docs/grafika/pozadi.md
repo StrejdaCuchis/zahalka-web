@@ -124,6 +124,29 @@ Skrytá kompozice má v `picture` průhledný fallback, takže telefon nestahuje
 desktopové bitmapy a naopak. Dekorace mají prázdný alt, `aria-hidden`
 a neodchytávají kliknutí. Spodní ukotvené tvary se načítají lazy.
 
+### Načítání a odezva přechodů — 1. 12. 2026
+
+Produkční sestavení přes `src/integrations/responzivni-pozadi.mjs` připravuje
+menší WebP varianty v šířkách 240, 360, 540 a 720 px, vždy menší než originál.
+`source` má `srcset` a přesný `sizes` podle podílu šířky obrazovky z kompozice.
+Prohlížeč volí podle šířky tvaru a hustoty pixelů displeje; větším displejům
+zůstává původní WebP bez další komprese. Rozměry, souřadnice, poměry stran,
+průhlednost, průběžná levitace i paralaxa se nemění. V režimu `npm run dev`
+se používají originály, responzivní soubory lze ověřit po `npm run build`
+v produkčním náhledu.
+
+Původní přechod mezi stránkami popsaný výše byl nahrazen kratší variantou:
+obsah zmizí za 0,25 s a nový se od 0,1 s objeví během 0,45 s, s posunem jen
+0,3 rem. Staré tvary odplouvají 0,4 s, nové připlouvají 0,85 s od 0,06 s,
+s odstupem nejvýše 0,04 s. Celý přechod končí do 0,95 s místo původních
+přibližně 2,8 s. Dráha příletu je 5 vw místo 25 vw, změna měřítka jen 0,5 %.
+Symetrická křivka `cubic-bezier(0.45, 0, 0.55, 1)` zajišťuje pozvolný rozjezd
+i dojezd. První zkoušená varianta s délkou 0,56 s působila příliš prudce;
+aktuální nastavení zachovává klidný pocit při výrazně kratší celkové době.
+Prohlížeč během View Transition zachycené prvky dočasně vyřazuje z klikání;
+kratší přechod zkracuje i tuto dobu. Průběžná levitace, paralaxa a konečné
+rozmístění tvarů zůstávají stejné. Omezení pohybu přechod nadále vypíná.
+
 ## Ověření
 
 Aktuální výsledek: [kontrola plovoucí scény](kontrola-sceny-2026-10-26.md).

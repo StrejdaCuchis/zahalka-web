@@ -65,7 +65,7 @@ const rozdelit = (zarizeni: 'desktop' | 'mobil') =>
               class:list={['blob', `blob-${blob.barva}`]}
               style={`--sirka:${blob.sirka};--x:${blob.x};--y:${blob.y};--pomer:${blob.width}/${blob.height};${prechod(blob, zarizeni, blob.poradi)}`}
             >
-              <source media={media[zarizeni]} srcset={blob.src} />
+              <source media={media[zarizeni]} srcset={blob.src} sizes={`${(blob.sirka * 100).toFixed(3)}vw`} />
               <img src={prazdnyObrazek} alt="" width={blob.width} height={blob.height} decoding="async" />
             </picture>
           ))}
@@ -76,7 +76,7 @@ const rozdelit = (zarizeni: 'desktop' | 'mobil') =>
               class:list={['blob', `blob-${blob.barva}`, blob.y < 0.6 ? 'nahore' : 'dole']}
               style={`--sirka:${blob.sirka};--x:${blob.x};--y:${blob.y};--pomer:${blob.width}/${blob.height};${prechod(blob, zarizeni, blob.poradi)}`}
             >
-              <source media={media[zarizeni]} srcset={blob.src} />
+              <source media={media[zarizeni]} srcset={blob.src} sizes={`${(blob.sirka * 100).toFixed(3)}vw`} />
               <img
                 src={prazdnyObrazek}
                 alt=""

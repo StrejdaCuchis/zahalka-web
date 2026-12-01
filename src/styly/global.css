@@ -152,7 +152,7 @@ button:focus-visible {
 }
 
 ::view-transition-group(root) {
-  animation-duration: 0.4s;
+  animation-duration: 0.3s;
 }
 
 /* Hlavička i cookie lišta se nemění, takže se nepřelévají. Nová cookie lišta
@@ -192,66 +192,65 @@ button:focus-visible {
 }
 
 ::view-transition-old(.obsah) {
-  animation: obsah-rozplynout 0.35s cubic-bezier(0.4, 0, 1, 1) both;
+  animation: obsah-rozplynout 0.25s cubic-bezier(0.45, 0, 0.55, 1) both;
 }
 
 ::view-transition-new(.obsah) {
-  animation: obsah-objevit 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+  animation: obsah-objevit 0.45s cubic-bezier(0.45, 0, 0.55, 1) 0.1s both;
 }
 
 ::view-transition-group(.obsah),
 ::view-transition-group(.tvar) {
-  animation-duration: 0.9s;
+  animation-duration: 0.65s;
   animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
 }
 
 ::view-transition-group(.tvar) {
-  animation-duration: 2s;
+  animation-duration: 0.95s;
 }
 
-/* Tvary se rozjíždějí s mírným odstupem, aby se scéna rozplývala
-   pozvolna, ne jako jeden celek. Odcházející tvar zmizí za 1 s; pohyb
-   odpovídá první polovině dvousekundového odplutí o čtvrtinu šířky
-   obrazovky (cubic-bezier(0.45, 0, 0.55, 1) rozdělená v polovině), takže
-   se hýbe stejně rychle, jen se dřív rozplyne a méně se kryje s novými. */
+/* Zachycená stránka není do konce View Transition interaktivní. Celý přechod
+   proto končí do 0,95 s. Krátká dráha a pozvolný rozjezd i dojezd zachovávají
+   klidný pohyb, aniž bychom jen zrychlili původní dlouhý přílet.
+   Průběžná levitace a paralaxa v PlovouciScena.astro se nemění. */
 ::view-transition-old(.tvar) {
-  --odjezd: 25vw;
+  --odjezd: 5vw;
   animation:
-    tvar-odplout 1s cubic-bezier(0.45, 0, 0.725, 0.5) var(--odstup, 0s) both,
-    tvar-zmizet 1s linear var(--odstup, 0s) both;
+    tvar-odplout 0.4s cubic-bezier(0.45, 0, 0.55, 1) var(--odstup, 0s) both,
+    tvar-zmizet 0.4s cubic-bezier(0.45, 0, 0.55, 1) var(--odstup, 0s) both;
 }
 
 ::view-transition-new(.tvar) {
-  animation: tvar-priplout 2.1s cubic-bezier(0.22, 1, 0.36, 1) calc(0.4s + var(--odstup, 0s)) both;
+  animation: tvar-priplout 0.85s cubic-bezier(0.45, 0, 0.55, 1) calc(0.06s + var(--odstup, 0s)) both;
 }
 
 ::view-transition-old(.vlevo),
 ::view-transition-new(.vlevo) {
-  --odjezd: -25vw;
+  --odjezd: -5vw;
 }
 
 ::view-transition-old(.vpravo),
 ::view-transition-new(.vpravo) {
-  --odjezd: 25vw;
+  --odjezd: 5vw;
 }
 
 ::view-transition-old(.tvar-fialova),
 ::view-transition-new(.tvar-fialova) {
-  --odstup: 0.135s;
+  --odstup: 0.02s;
 }
 
 ::view-transition-old(.tvar-zluta),
 ::view-transition-new(.tvar-zluta),
 ::view-transition-old(.tvar-koralova),
 ::view-transition-new(.tvar-koralova) {
-  --odstup: 0.27s;
+  --odstup: 0.04s;
 }
 
 ::view-transition-old(.tvar-oranzova),
 ::view-transition-new(.tvar-oranzova),
 ::view-transition-old(.tvar-zelena),
 ::view-transition-new(.tvar-zelena) {
-  --odstup: 0.09s;
+  --odstup: 0.015s;
 }
 
 @keyframes obsah-rozplynout {
@@ -263,13 +262,13 @@ button:focus-visible {
 @keyframes obsah-objevit {
   from {
     opacity: 0;
-    transform: translateY(0.75rem);
+    transform: translateY(0.3rem);
   }
 }
 
 @keyframes tvar-odplout {
   to {
-    transform: translateX(calc(var(--odjezd) / 2)) scale(0.98);
+    transform: translateX(calc(var(--odjezd) / 2)) scale(0.995);
   }
 }
 
@@ -282,7 +281,7 @@ button:focus-visible {
 @keyframes tvar-priplout {
   from {
     opacity: 0;
-    transform: translateX(var(--odjezd)) scale(0.96);
+    transform: translateX(var(--odjezd)) scale(0.995);
   }
 }
 
