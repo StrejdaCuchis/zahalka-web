@@ -36,8 +36,16 @@ každým přiřazeným filtrem programu.
 - `src/content/stranky/o-nas.md` — stránka O nás
 - `public/obrazky/` — obrázky spravované v administraci
 
-Náhledový obrázek akce nebo článku připravujte v rozměru **1080 × 1350 px
-(4:5)**, jako celý plakát bez ořezu. Ideální je WebP přibližně do 250–350 kB.
+Pro náhledový obrázek akce nebo článku lze nahrát stejný soubor jako na Instagram
+(například **1080 × 1350 px, 4:5**, PNG nebo JPEG). Ruční zmenšování ani převod
+do WebP nejsou potřeba. Produkční sestavení (`npm run build`) automaticky připraví
+WebP varianty v několika rozlišeních a prohlížeč vybere vhodnou podle velikosti
+zobrazení a hustoty pixelů displeje. Originál zůstává zachovaný pro sdílení a zvětšení.
+Optimalizace se vztahuje i na fotografie v Markdown obsahu a galeriích v
+`public/obrazky/akce/` a `public/obrazky/stranky/`; dekorace pozadí se nemění.
+Lokální `npm run dev` používá originály; optimalizované fotografie ověřujte přes
+`npm run build` a `npm run preview`.
+
 Karty zachovávají skutečný poměr obrázku: starší podklady na šířku se zobrazí
 bez ořezu i bez doplňovaných prázdných pásů, text navazuje přímo pod obrázkem.
 
