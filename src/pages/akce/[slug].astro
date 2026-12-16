@@ -4,6 +4,7 @@ import Zaklad from '../../layouts/Zaklad.astro';
 import SchemaEvent from '../../components/SchemaEvent.astro';
 import KartaAkce from '../../components/KartaAkce.astro';
 import StitkyAkce from '../../components/StitkyAkce.astro';
+import { dnesniDatumAkce } from '../../utils/datum-akce';
 import { rozmeryVerejnehoObrazku } from '../../utils/obrazky';
 import { ceskaTypografie } from '../../utils/typografie';
 
@@ -40,14 +41,14 @@ const datumCasISO = `${datumISO}T${cas}:00`;
 const moznostMisto = misto ?? 'Zahálka, Benešovo nám. 3282, Teplice';
 
 const datumFormatovany = datum.toLocaleDateString('cs-CZ', {
+  timeZone: 'UTC',
   weekday: 'long',
   year: 'numeric',
   month: 'long',
   day: 'numeric',
 });
 
-const dnes = new Date();
-dnes.setHours(0, 0, 0, 0);
+const dnes = dnesniDatumAkce();
 const jeMinula = datum < dnes;
 
 const dalsiAkce = alleAkce
@@ -100,6 +101,7 @@ const breadcrumbSchema = {
       obrazek={obrazek}
       kratkyPopis={kratkyPopis}
       odkazFormular={odkazFormular}
+      jeMinula={jeMinula}
       siteUrl={siteUrl}
       slug={akce.id}
     />
@@ -176,7 +178,9 @@ const breadcrumbSchema = {
       </div>
 
       <footer class="akce-paticka">
-        <a href="/program" class="zpet-na-program">← Zpět na program</a>
+        <a href={jeMinula ? '/program#archiv' : '/program'} class="zpet-na-program">
+          {jeMinula ? '← Zpět na proběhlé akce' : '← Zpět na program'}
+        </a>
       </footer>
     </article>
 

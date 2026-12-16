@@ -15,6 +15,7 @@ const moznostMisto = misto ?? 'Benešovo nám. 3282, Teplice';
 const rozmery = await rozmeryVerejnehoObrazku(obrazek);
 const datumISO = datum.toISOString().split('T')[0];
 const datumFormatovany = datum.toLocaleDateString('cs-CZ', {
+  timeZone: 'UTC',
   day:   'numeric',
   month: 'long',
   year:  'numeric',

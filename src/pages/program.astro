@@ -3,21 +3,24 @@ import { getCollection } from 'astro:content';
 import Zaklad from '../layouts/Zaklad.astro';
 import KartaAkce from '../components/KartaAkce.astro';
 import { typyAkci, formatyAkci } from '../data/formaty-akci';
+import { dnesniDatumAkce } from '../utils/datum-akce';
 const vsechnyAkce = await getCollection('akce');
-
-const dnes = new Date();
-dnes.setHours(0, 0, 0, 0);
+const dnes = dnesniDatumAkce();
 
 const nadchazejici = vsechnyAkce
   .filter((a) => a.data.datum >= dnes)
   .sort((a, b) => a.data.datum.getTime() - b.data.datum.getTime());
 
+const probehle = vsechnyAkce
+  .filter((a) => a.data.datum < dnes)
+  .sort((a, b) => b.data.datum.getTime() - a.data.datum.getTime()
+    || b.data.cas.localeCompare(a.data.cas));
 ---
 
 <Zaklad
   pozadi={3}
   title="Program akcí – Zahálka"
-  description="Program Zahálky v Teplicích: koncerty, kino, přednášky, workshopy, besedy, procházky, akce pro děti, výstavy a design markety."
+  description="Nadcházející i proběhlé akce Zahálky v Teplicích. Koncerty, kino, přednášky, workshopy, besedy, procházky, akce pro děti, výstavy a design markety."
   canonicalPath="/program"
 >
   <main>
@@ -25,32 +28,43 @@ const nadchazejici = vsechnyAkce
     <div class="obal">
       <h1>Program</h1>
 
-      <div class="filtry" role="group" aria-label="Filtrovat podle formátu akce" hidden>
-        <button type="button" class="filtr aktivni" data-filtr="vse" aria-pressed="true">Vše</button>
-        {typyAkci.map((typ) => (
-          <button type="button" class="filtr" data-filtr={typ} aria-pressed="false">
-            {formatyAkci[typ].nazev}
-          </button>
-        ))}
-      </div>
+      <section id="nadchazejici" aria-labelledby="nadchazejici-nadpis">
+        <h2 id="nadchazejici-nadpis">Nadcházející akce</h2>
+        {nadchazejici.length > 0 ? (
+          <>
+            <div class="filtry" role="group" aria-label="Filtrovat podle formátu akce" hidden>
+              <button type="button" class="filtr aktivni" data-filtr="vse" aria-pressed="true">Vše</button>
+              {typyAkci.map((typ) => (
+                <button type="button" class="filtr" data-filtr={typ} aria-pressed="false">
+                  {formatyAkci[typ].nazev}
+                </button>
+              ))}
+            </div>
 
-      {nadchazejici.length > 0 && (
-        <section aria-label="Nadcházející akce">
-          <h2>Nadcházející akce</h2>
+            <div class="mrizka">
+              {nadchazejici.map((akce) => (
+                <KartaAkce entry={akce} />
+              ))}
+            </div>
+
+            <p class="zadne-akce" data-prazdny-filtr role="status" hidden>
+              Pro tento formát momentálně neplánujeme žádné akce. Zkuste jiný filtr nebo Vše.
+            </p>
+          </>
+        ) : (
+          <p class="zadne-akce">Momentálně neplánujeme žádné akce. Sledujte nás na Instagramu.</p>
+        )}
+      </section>
+
+      {probehle.length > 0 && (
+        <section id="archiv" aria-labelledby="archiv-nadpis">
+          <h2 id="archiv-nadpis">Již proběhlé akce</h2>
           <div class="mrizka">
-            {nadchazejici.map((akce) => (
+            {probehle.map((akce) => (
               <KartaAkce entry={akce} />
             ))}
           </div>
         </section>
-      )}
-
-      <p class="zadne-akce" data-prazdny-filtr role="status" hidden>
-        Pro tento formát momentálně neplánujeme žádné akce. Zkuste jiný filtr nebo Vše.
-      </p>
-
-      {nadchazejici.length === 0 && (
-        <p class="zadne-akce">Momentálně neplánujeme žádné akce. Sledujte nás na Instagramu.</p>
       )}
 
     </div>
@@ -59,7 +73,7 @@ const nadchazejici = vsechnyAkce
 
 <script>
   const filtry = document.querySelectorAll<HTMLButtonElement>('[data-filtr]');
-  const karty  = document.querySelectorAll<HTMLElement>('[data-typ]');
+  const karty = document.querySelectorAll<HTMLElement>('#nadchazejici [data-typ]');
   const prazdnyFiltr = document.querySelector<HTMLElement>('[data-prazdny-filtr]');
   const ovladani = document.querySelector<HTMLElement>('.filtry');
 
@@ -109,15 +123,15 @@ const nadchazejici = vsechnyAkce
     margin-bottom: 1.25rem;
   }
 
-  section {
-    margin-bottom: 4rem;
+  section + section {
+    margin-top: 4rem;
   }
 
   .filtry {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
-    margin-bottom: 3rem;
+    margin-bottom: 1.5rem;
   }
 
   .filtry[hidden] {
@@ -148,12 +162,16 @@ const nadchazejici = vsechnyAkce
 
   .mrizka {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
     gap: 1.5rem;
   }
 
   .zadne-akce {
     font-style: italic;
+  }
+
+  [data-prazdny-filtr] {
+    margin-top: 1rem;
   }
 
 </style>

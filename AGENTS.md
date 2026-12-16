@@ -60,13 +60,13 @@ Text pod frontmatterem = obsah detailu akce. Piš v odstavcích s `<h2>` mezinad
 ## Stránky a co generovat
 
 - `index.astro` — nejbližší 3–4 akce (filtruj: `datum >= dnes`, seřaď vzestupně). Nahoře banner na tábor, dokud běží zápis. Dvě věty o Zahálce. Odkazy na sítě.
-- `program.astro` — všechny nadcházející akce, filtr podle `typ` (jen tento filtr smí používat JS).
+- `program.astro` — všechny nadcházející akce s filtrem podle `typ` (jen tento filtr smí používat JS). Dole sekce „Již proběhlé akce“, od nejnovějších a s odkazy na původní detaily.
 - `akce/[slug].astro` — detail generovaný z každého `.md`. Tlačítko "Přihlásit se" (odkaz na `odkazFormular`, `target="_blank" rel="noopener"`) NAD ohybem. JSON-LD Event.
 - `tabor.astro` — samostatná landing stránka pro příměstský tábor. NENÍ v kolekci akcí.
 - `o-nas.astro` — příběh prostoru + fotky. Staví důvěru (hlavně rodiče u tábora).
 - `kontakt.astro` — adresa, mapa, odkazy na sítě.
 
-Minulé akce nezobrazuj nikde v přehledech.
+Minulé akce zobrazuj pouze v sekci „Již proběhlé akce“ na stránce Program. Akce patří mezi proběhlé od následujícího kalendářního dne v časovém pásmu `Europe/Prague`.
 
 ## SEO — povinné na každé stránce
 
