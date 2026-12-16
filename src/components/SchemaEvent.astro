@@ -10,6 +10,7 @@ interface Props {
   obrazek: string;
   kratkyPopis: string;
   odkazFormular: string | undefined;
+  jeMinula: boolean;
   siteUrl: string;
   slug: string;
 }
@@ -23,15 +24,13 @@ const {
   obrazek,
   kratkyPopis,
   odkazFormular,
+  jeMinula,
   siteUrl,
   slug,
 } = Astro.props;
 
 const datumISO = datum.toISOString().split('T')[0];
 const startDate = `${datumISO}T${cas}:00`;
-const dnes = new Date();
-dnes.setHours(0, 0, 0, 0);
-const jeMinula = datum < dnes;
 
 const placeName = misto ?? kontakty.prostor.nazev;
 

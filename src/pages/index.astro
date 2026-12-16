@@ -5,6 +5,7 @@ import KartaAkce from '../components/KartaAkce.astro';
 import KartaClanku from '../components/KartaClanku.astro';
 import Newsletter from '../components/Newsletter.astro';
 import { schemaOrganizace } from '../data/kontakty';
+import { dnesniDatumAkce } from '../utils/datum-akce';
 const vsechnyAkce = await getCollection('akce');
 const vsechnyClanky = await getCollection('blog');
 
@@ -12,8 +13,7 @@ const siteUrl = import.meta.env.PUBLIC_SITE_URL ?? 'https://zahalka.cz';
 
 const organizationSchema = schemaOrganizace(siteUrl);
 
-const dnes = new Date();
-dnes.setHours(0, 0, 0, 0);
+const dnes = dnesniDatumAkce();
 
 const nejblizsiAkce = vsechnyAkce
   .filter((a) => a.data.datum >= dnes)
