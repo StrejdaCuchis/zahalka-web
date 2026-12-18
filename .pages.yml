@@ -50,7 +50,7 @@ content:
       field: create
     view:
       primary: nazev
-      fields: [nazev, datum, typ, cena]
+      fields: [nazev, datum, typ, cena, skryta]
       sort: [datum, nazev, typ]
       search: [nazev, kratkyPopis, typ]
       default:
@@ -61,6 +61,11 @@ content:
         label: Název akce
         type: string
         required: true
+      - name: skryta
+        label: Skrýt na webu
+        type: boolean
+        default: false
+        description: Po uložení a nasazení zmizí akce z Programu, archivu i z původní adresy. V administraci zůstane a přepínačem ji můžete znovu zveřejnit.
       - name: datum
         label: Datum konání
         type: date

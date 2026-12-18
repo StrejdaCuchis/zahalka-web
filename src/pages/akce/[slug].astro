@@ -1,5 +1,5 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
 import Zaklad from '../../layouts/Zaklad.astro';
 import SchemaEvent from '../../components/SchemaEvent.astro';
 import KartaAkce from '../../components/KartaAkce.astro';
@@ -7,16 +7,17 @@ import StitkyAkce from '../../components/StitkyAkce.astro';
 import { dnesniDatumAkce } from '../../utils/datum-akce';
 import { rozmeryVerejnehoObrazku } from '../../utils/obrazky';
 import { ceskaTypografie } from '../../utils/typografie';
+import { nactiViditelneAkce } from '../../utils/viditelne-akce';
 
 export async function getStaticPaths() {
-  const alleAkce = await getCollection('akce');
-  return alleAkce.map((akce) => ({
+  const viditelneAkce = await nactiViditelneAkce();
+  return viditelneAkce.map((akce) => ({
     params: { slug: akce.id },
-    props: { akce, alleAkce },
+    props: { akce, viditelneAkce },
   }));
 }
 
-const { akce, alleAkce } = Astro.props;
+const { akce, viditelneAkce } = Astro.props;
 const { Content } = await render(akce);
 
 const {
@@ -51,7 +52,7 @@ const datumFormatovany = datum.toLocaleDateString('cs-CZ', {
 const dnes = dnesniDatumAkce();
 const jeMinula = datum < dnes;
 
-const dalsiAkce = alleAkce
+const dalsiAkce = viditelneAkce
   .filter((a) => a.id !== akce.id && a.data.datum >= dnes)
   .sort((a, b) => a.data.datum.getTime() - b.data.datum.getTime())
   .slice(0, 2);

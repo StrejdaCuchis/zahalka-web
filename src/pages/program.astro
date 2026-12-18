@@ -1,17 +1,17 @@
 ---
-import { getCollection } from 'astro:content';
 import Zaklad from '../layouts/Zaklad.astro';
 import KartaAkce from '../components/KartaAkce.astro';
 import { typyAkci, formatyAkci } from '../data/formaty-akci';
 import { dnesniDatumAkce } from '../utils/datum-akce';
-const vsechnyAkce = await getCollection('akce');
+import { nactiViditelneAkce } from '../utils/viditelne-akce';
+const viditelneAkce = await nactiViditelneAkce();
 const dnes = dnesniDatumAkce();
 
-const nadchazejici = vsechnyAkce
+const nadchazejici = viditelneAkce
   .filter((a) => a.data.datum >= dnes)
   .sort((a, b) => a.data.datum.getTime() - b.data.datum.getTime());
 
-const probehle = vsechnyAkce
+const probehle = viditelneAkce
   .filter((a) => a.data.datum < dnes)
   .sort((a, b) => b.data.datum.getTime() - a.data.datum.getTime()
     || b.data.cas.localeCompare(a.data.cas));

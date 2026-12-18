@@ -25,6 +25,7 @@ const akce = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/akce' }),
   schema: z.object({
     nazev: z.string(),
+    skryta: z.boolean().default(false),
     datum: z.coerce.date(),
     cas: z.string(),
     typ: z.array(z.enum(typyAkci)).min(1),
