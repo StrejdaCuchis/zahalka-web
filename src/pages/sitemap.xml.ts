@@ -1,4 +1,5 @@
 import { getCollection } from 'astro:content';
+import { nactiViditelneAkce } from '../utils/viditelne-akce';
 
 const siteUrl = import.meta.env.PUBLIC_SITE_URL ?? 'https://zahalka.cz';
 
@@ -14,7 +15,7 @@ function escapeXml(hodnota: string) {
 }
 
 export async function GET() {
-  const akce = await getCollection('akce');
+  const akce = await nactiViditelneAkce();
   const clanky = (await getCollection('blog')).filter((clanek) => clanek.data.publikovano);
   const statickeCesty = ['/', '/program', '/tabor', '/blog', '/newsletter', '/o-nas', '/kontakt', '/cookies'];
   const cestyAkci = akce.map((polozka) => `/akce/${polozka.id}`);

@@ -23,6 +23,8 @@ Další lidé mohou být v Pages CMS pozváni e-mailem jako spolupracovníci. Mo
 
 Po uložení změny Pages CMS zapíše nový obsah do GitHubu. Připojený hosting pak automaticky sestaví a zveřejní novou verzi webu.
 
+V akci použijte **Skrýt na webu**, pokud ji chcete stáhnout z webu a ponechat v administraci. Po uložení a nasazení zmizí i z archivu a z původní adresy. Vypnutím přepínače a uložením ji vrátíte. Viditelné akce se po termínu dál přesouvají do veřejného archivu podle data.
+
 ## Obsahové soubory
 
 U akcí lze v poli **Formáty akce** vybrat více labelů: Koncert, Kino, Přednáška,
