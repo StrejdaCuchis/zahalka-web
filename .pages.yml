@@ -45,9 +45,7 @@ content:
     type: collection
     path: src/content/akce
     format: yaml-frontmatter
-    filename:
-      template: '{nazev}.md'
-      field: create
+    filename: '{nazev}.md'
     view:
       primary: nazev
       fields: [nazev, datum, typ, cena, skryta]
@@ -159,9 +157,7 @@ content:
     type: collection
     path: src/content/blog
     format: yaml-frontmatter
-    filename:
-      template: '{nazev}.md'
-      field: create
+    filename: '{nazev}.md'
     view:
       primary: nazev
       fields: [nazev, datumPublikace, publikovano]
