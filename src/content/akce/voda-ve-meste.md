@@ -1,17 +1,22 @@
 ---
 nazev: "Voda ve městě: Fontány a kašny"
+skryta: true
 datum: 2026-08-10
-cas: "08:00"
-typ: [workshop, prochazka, deti]
-cena: "od 890 Kč"
-kapacita: "15 dětí"
-odkazFormular: "https://forms.gle/vodni-turnus-2026"
-obrazek: "/obrazky/akce/voda-ve-meste.jpg"
-altText: "Ručně kreslená mapa Teplic s vyznačenými fontánami a kašnami"
-kratkyPopis: "Příměstský tábor pro děti, který objevuje fontány a kašny v centru Teplic a mění je ve vlastní výtvarná díla."
-misto: "Zahálka, Benešovo nám. 3282, Teplice"
+cas: 08:00
+typ:
+  - workshop
+  - prochazka
+  - deti
+cena: od 890 Kč
+kapacita: 15 dětí
+odkazFormular: https://forms.gle/vodni-turnus-2026
+obrazek: /obrazky/akce/voda-ve-meste.jpg
+altText: Ručně kreslená mapa Teplic s vyznačenými fontánami a kašnami
+kratkyPopis: >-
+  Příměstský tábor pro děti, který objevuje fontány a kašny v centru Teplic a
+  mění je ve vlastní výtvarná díla.
+misto: Zahálka, Benešovo nám. 3282, Teplice
 ---
-
 Výtvarně zaměřené příměstské tábory pořádáme od roku 2022 a víme, že v nich děti i jejich rodiče vidí smysl — stejně jako my. Tenhle turnus je věnovaný vodě ve městě: prochodíme centrum Teplic od fontány k fontáně, kašny kreslíme, měříme i mapujeme a z toho, co objevíme, tvoříme vlastní výtvarná díla.
 
 ## Co vás čeká
