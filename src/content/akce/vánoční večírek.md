@@ -1,6 +1,6 @@
 ---
 nazev: VÁNOČNÍ VEČÍREK
-skryta: true
+skryta: false
 datum: 2026-12-12
 cas: 15:00
 typ:
