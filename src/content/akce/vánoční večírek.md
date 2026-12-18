@@ -1,5 +1,6 @@
 ---
 nazev: VÁNOČNÍ VEČÍREK
+skryta: true
 datum: 2026-12-12
 cas: 15:00
 typ:
@@ -9,10 +10,10 @@ typ:
   - koncert
 cena: DOBROVOLNÝ PŘÍSPĚVEK
 obrazek: /obrazky/akce/1.png
-altText: "Fotografie z loňského vánočního večírku, z workshopu tvorby balících
-  papírů.  "
-kratkyPopis: "Přátelé, zveme vás na vánoční večírek do Zahálky! Tradičně pro vás
-  chystáme market, workshop i koncert. Těšíme se na vás! "
+altText: "Fotografie z loňského vánočního večírku, z workshopu tvorby balících papírů.  "
+kratkyPopis: >-
+  Přátelé, zveme vás na vánoční večírek do Zahálky! Tradičně pro vás chystáme
+  market, workshop i koncert. Těšíme se na vás!
 ---
 ### PROGRAM:
 
