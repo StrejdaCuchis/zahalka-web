@@ -94,6 +94,42 @@ main figure img {
   border-radius: var(--polomer-fotek);
 }
 
+.fotky-v-textu .foto-skupina {
+  display: grid;
+  gap: 1rem;
+  width: 100%;
+  margin-block: 2.5rem 1rem;
+}
+
+.fotky-v-textu .foto-skupina[data-pocet='2'] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.fotky-v-textu .foto-skupina[data-pocet='3'] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.fotky-v-textu .foto-skupina[data-pocet='1'] {
+  max-width: 900px;
+  margin-inline: auto;
+}
+
+.fotky-v-textu .foto-v-clanku {
+  border-radius: var(--polomer-fotek);
+  overflow: hidden;
+  background-color: color-mix(in srgb, var(--barva-text) 8%, var(--barva-pozadi));
+}
+
+.fotky-v-textu .foto-v-clanku img {
+  width: 100%;
+}
+
+@media (max-width: 700px) {
+  .fotky-v-textu .foto-skupina[data-pocet] {
+    grid-template-columns: 1fr;
+  }
+}
+
 a {
   color: var(--barva-text);
   text-underline-offset: 3px;
