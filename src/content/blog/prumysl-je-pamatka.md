@@ -9,6 +9,9 @@ kratkyPopis: >-
   ale provází řada otazníků.
 stitky:
   - architektura
+  - průmysl
+  - památka
+  - přednáška
 publikovano: true
 ---
 REPORT / PRŮMYSL JE PAMÁTKA
