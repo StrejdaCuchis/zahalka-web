@@ -3,7 +3,7 @@ nazev: "Voda ve městě: fontány, kašny a dětská představivost"
 datumPublikace: 2026-07-22
 autor: Tým Zahálky
 obrazek: /obrazky/blog/voda-2-turnus.png
-altText: Ručně kreslená mapa Teplic s vyznačenými fontánami a kašnami
+altText: "Ručně kreslená mapa Teplic, dětská práce. "
 kratkyPopis: >-
   Jak děti během výtvarného příměstského tábora objevovaly teplické fontány,
   učily se spolupracovat a proměnily město ve vlastní mapu.
