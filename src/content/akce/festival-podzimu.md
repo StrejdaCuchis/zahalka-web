@@ -1,15 +1,21 @@
 ---
-nazev: "Festival podzimního tvoření"
+nazev: Festival podzimního tvoření
+skryta: true
 datum: 2026-10-03
-cas: "13:00"
-typ: [koncert, workshop, deti, vystava]
-cena: "zdarma"
-odkazFormular: "https://forms.gle/festival-podzimu-2026"
-obrazek: "/obrazky/akce/festival-podzimu.jpg"
-altText: "Ruce dospělých a dětí společně malující na velké papírové plátno"
-kratkyPopis: "Celodenní svátek tvoření pro celé rodiny — dílny, koncerty, výstavy a spousta prostoru k poflakování."
+cas: 13:00
+typ:
+  - koncert
+  - workshop
+  - deti
+  - vystava
+cena: zdarma
+odkazFormular: https://forms.gle/festival-podzimu-2026
+obrazek: /obrazky/akce/festival-podzimu.jpg
+altText: Ruce dospělých a dětí společně malující na velké papírové plátno
+kratkyPopis: >-
+  Celodenní svátek tvoření pro celé rodiny — dílny, koncerty, výstavy a spousta
+  prostoru k poflakování.
 ---
-
 Jednou za rok otevřeme Zahálku doširoka pro celé město. Festival podzimního tvoření je den bez programu na čas — přijdete, kdy chcete, odejdete, kdy chcete, a cestou si vyzkoušíte, co vás zaujme.
 
 ## Co vás čeká
