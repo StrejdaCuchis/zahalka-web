@@ -1,7 +1,7 @@
 ---
 nazev: "PRŮMYSL JE PAMÁTKA "
 datumPublikace: 2026-12-31
-obrazek: /obrazky/blog/11.png
+obrazek: /obrazky/blog/ig-prumysl-report.png
 altText: Přednáška Jana Kutáka – Průmysl je památka
 kratkyPopis: >-
   V celém Ústeckém kraji, a i v Teplicích, se industriální stavby staly
