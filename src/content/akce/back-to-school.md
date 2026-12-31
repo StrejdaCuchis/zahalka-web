@@ -9,7 +9,7 @@ typ:
   - vystava
 cena: zdarma
 obrazek: /obrazky/akce/ig-back-to-school-2026.png
-altText: Zahálka během akce Back to School Party.
+altText: Zahálka během akce Back to School Party 2025.
 kratkyPopis: "Oslavte s námi začátek nového školního roku! "
 ---
 VIDÍME SE 12. ZÁŘÍ od 15:00 V ZAHÁLCE! Těšíme se!
