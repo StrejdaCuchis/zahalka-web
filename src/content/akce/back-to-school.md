@@ -8,10 +8,8 @@ typ:
   - deti
   - vystava
 cena: zdarma
-obrazek: /obrazky/akce/snimek-obrazovky-2026-08-26-v-133111-1.png
-altText: >-
-  Lidé stojí a sedí v zaplněném kulturním prostoru Zahálka během akce Back to
-  School Party.
+obrazek: /obrazky/akce/ig-back-to-school-2026.png
+altText: Zahálka během akce Back to School Party.
 kratkyPopis: "Oslavte s námi začátek nového školního roku! "
 ---
 VIDÍME SE 12. ZÁŘÍ od 15:00 V ZAHÁLCE! Těšíme se!
