@@ -1,16 +1,17 @@
 ---
 nazev: "Voda ve městě: fontány, kašny a dětská představivost"
 datumPublikace: 2026-07-22
-autor: "Tým Zahálky"
-obrazek: "/obrazky/akce/voda-ve-meste.jpg"
-altText: "Ručně kreslená mapa Teplic s vyznačenými fontánami a kašnami"
-kratkyPopis: "Jak děti během výtvarného příměstského tábora objevovaly teplické fontány, učily se spolupracovat a proměnily město ve vlastní mapu."
+autor: Tým Zahálky
+obrazek: /obrazky/blog/voda-2-turnus.png
+altText: Ručně kreslená mapa Teplic s vyznačenými fontánami a kašnami
+kratkyPopis: >-
+  Jak děti během výtvarného příměstského tábora objevovaly teplické fontány,
+  učily se spolupracovat a proměnily město ve vlastní mapu.
 stitky:
-  - "Děti a město"
-  - "Ze Zahálky"
+  - Děti a město
+  - Ze Zahálky
 publikovano: true
 ---
-
 Výtvarně zaměřené příměstské tábory pořádáme od roku 2022. Každý turnus nám znovu připomíná, jak pozorně se děti dokážou dívat na město, když dostanou čas, dobré otázky a prostor tvořit.
 
 Tentokrát jsme se vydali za vodou. Teplické fontány a kašny nebyly jen cílem procházky, ale také tématem pro kresbu, měření, mapování a společné přemýšlení.
