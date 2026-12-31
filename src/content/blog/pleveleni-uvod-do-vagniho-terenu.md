@@ -1,6 +1,6 @@
 ---
 nazev: "PLEVELENÍ: ÚVOD DO VÁGNÍHO TERÉNU"
-datumPublikace: 2026-12-31
+datumPublikace: 2026-10-31
 obrazek: /obrazky/blog/ig-archi.png
 altText: "Černobílá fotografie, detail. "
 kratkyPopis: >-
