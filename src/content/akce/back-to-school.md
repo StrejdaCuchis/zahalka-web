@@ -1,14 +1,18 @@
 ---
 nazev: Back to School Party
+skryta: false
 datum: 2026-09-12
 cas: 15:00
-typ: [workshop, deti, vystava]
+typ:
+  - workshop
+  - deti
+  - vystava
 cena: zdarma
 obrazek: /obrazky/akce/snimek-obrazovky-2026-08-26-v-133111-1.png
-altText: Lidé stojí a sedí v zaplněném kulturním prostoru Zahálka během akce
-  Back to School Party.
-kratkyPopis: Lidé stojí a sedí v zaplněném kulturním prostoru Zahálka během akce
-  Back to School Party.
+altText: >-
+  Lidé stojí a sedí v zaplněném kulturním prostoru Zahálka během akce Back to
+  School Party.
+kratkyPopis: "Oslavte s námi začátek nového školního roku! "
 ---
 VIDÍME SE 12. ZÁŘÍ od 15:00 V ZAHÁLCE! Těšíme se!
 
