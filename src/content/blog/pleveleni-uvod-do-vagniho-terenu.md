@@ -18,6 +18,8 @@ Děkujeme všem za přízeň, zvědavost a aktivní zapojení do našeho rešer�
 
 Společně jsme nasvítili některá slepá místa na mapě Teplic a začali zjišťovat, co vlastně vágní terény jsou, kde vznikají a jak je můžeme vnímat. Místa přehlížená, nejasná, zarostlá, opuštěná, nepřístupná nebo jednoduše taková, pro která zatím nemáme jednoznačné pojmenování.
 
+# TÉMATA , KE KTERÝM SE CHCEME VRACET:
+
 🌿 Péče a přirozený vývoj míst – kdy do prostoru zasahovat a kdy jej ponechat vlastnímu vývoji?
 
 🌿 Vlastnictví a přivlastňování prostoru – od neformálních a guerillových zásahů až po spontánní péči o místa.
@@ -27,5 +29,15 @@ Společně jsme nasvítili některá slepá místa na mapě Teplic a začali zji
 🌿 Otevřenost a neurčitost v praxi – příklady ze světa, kde se s nedefinovaností a dočasností prostoru aktivně pracuje.
 
 🌿 Objevování a nové čtení města – zapomenuté cesty, neprozkoumaná zákoutí a proměna pozornosti k místům, která míjíme.
+
+🌿 Společné a soukromé prostory – komunitní život a nejasné hranice mezi zahradou, zápražím, ulicí a veřejným prostorem.
+
+🌿 Sociální a ekonomické souvislosti péče – kdo má možnost, prostředky a čas pečovat o své okolí?
+
+🌿 Podoby občanské iniciativy – spontánní, komunitní i organizované aktivity proměňující veřejná prostranství.
+
+🌿 Prostor úkrytu a skrytosti – křoví, jeskyně a další místa poskytující možnost ústraní, schování či objevování.
+
+🌿 Otevřená témata a nové podněty – otázky, postřehy a souvislosti, které se teprve objeví při dalších společných setkáních a výpravách do vágních terénů.
 
 Tým Plevelení: Daniel Parachin, Emilie Rážová a Jakub Kyselovič
