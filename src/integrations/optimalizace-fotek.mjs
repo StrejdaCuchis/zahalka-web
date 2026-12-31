@@ -77,9 +77,14 @@ export function vytvorOptimalizator(vystupniAdresar) {
     const upravy = [];
     for (const obrazek of obrazky) {
       const src = atribut(obrazek, 'src') ?? '';
-      if (!/^\/obrazky\/(akce|stranky)\/.+\.(png|jpe?g|webp|avif)$/i.test(src)
+      if (!/^\/obrazky\/.+\.(png|jpe?g|webp|avif)$/i.test(src)
         || atribut(obrazek, 'srcset')
         || maPredka(obrazek, (rodic) => rodic.tagName === 'picture')) continue;
+
+      const jeObsahovyAdresar = /^\/obrazky\/(akce|stranky)\//i.test(src);
+      const jeFotkaVTextu = maPredka(obrazek, (rodic) =>
+        (atribut(rodic, 'class') ?? '').split(/\s+/).includes('fotky-v-textu'));
+      if (!jeObsahovyAdresar && !jeFotkaVTextu) continue;
 
       if (!cache.has(src)) cache.set(src, pripravVarianty(src));
       const data = await cache.get(src);

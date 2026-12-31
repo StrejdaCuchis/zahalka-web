@@ -150,7 +150,7 @@ content:
         description: Používejte mezititulky druhé úrovně, například „Co vás čeká“ a „Pro koho“.
         options:
           format: markdown
-          media: false
+          media: obrazky
 
   - name: blog
     label: Blog
